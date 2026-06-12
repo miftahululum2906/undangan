@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Undangan Khitanan M. Arkanul Adzim</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@700&family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: #f0f7fa;
+      }
+      .font-child {
+        font-family: "Fredoka", sans-serif;
+
+        .font-islami-headers {
+          /* Memanggil font Cinzel Decorative yang barusan kita download */
+          font-family: "Cinzel Decorative", serif;
+          font-weight: 700;
+        }
+      }
+
+      /* 🌊 EFEK BACKGROUND GAMBAR DITIMPA GRADASI BIRU TRANSPARAN */
+      .wave-bg {
+        position: relative;
+        background-color: #f0f7fa;
+
+        /* Gambar Latar Paling Bawah */
+        background-image: url("bg2.jpeg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed; /* Efek Parallax: gambar statis saat di-scroll */
+        background-repeat: no-repeat;
+      }
+
+      /* Lapisan Penutup Warna Biru Transparan di Atas Gambar */
+      .wave-bg::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        /* Menggunakan rgba dengan kepekatan 85% - 95% agar tekstur gambar bg.png di bawahnya tetap terlihat tipis */
+        background-image: linear-gradient(
+          180deg,
+          rgba(224, 242, 254, 0.85) 0%,
+          rgba(240, 249, 255, 0.95) 100%
+        );
+        z-index: 1;
+      }
+
+      /* Memastikan Semua Kotak Konten Berada di Atas Lapisan Kaca Film */
+      .wave-bg section {
+        position: relative;
+        z-index: 10;
+      }
+
+      /* 🌊 ANIMASI MENGAMBANG OTOMATIS (FLOATING) */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+      .animate-float {
+        animation: float 4s ease-in-out infinite;
+      }
+      .animate-float-delayed {
+        animation: float 4s ease-in-out infinite;
+        animation-delay: 2s;
+      }
+
+      /* ✨ BASE STYLE ANIMASI SCROLL (FADE-IN UP) */
+      .reveal {
+        opacity: 0;
+        transform: translateY(35px);
+        transition: all 0.9s ease-out;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body
+    class="antialiased max-w-md mx-auto shadow-2xl bg-white min-h-screen relative overflow-hidden"
+  >
+    <audio id="bg-music" src="music.mp3" loop></audio>
+
+    <section
+      class="min-h-screen flex flex-col justify-between items-center pt-12 pb-20 relative bg-sky-50 text-center px-6"
+    >
+      <div class="z-10 mt-6">
+        <p
+          class="text-sm uppercase tracking-widest text-sky-600 font-semibold mb-1"
+        >
+          Walimatul Khitan
+        </p>
+        <h1 class="text-3xl font-child text-sky-800 font-bold mb-4">
+          M. Arkanul Adzim
+        </h1>
+        <p class="text-xl text-sky-800 font-medium mb-4 font-bold z-10">
+          (Jeze)
+        </p>
+
+        <div
+          class="w-48 h-48 mx-auto rounded-full border-4 border-white shadow-lg overflow-hidden my- bg-sky-200 relative"
+        >
+          <div
+            class="absolute inset- w-full h-full transform scale-150"
+            style="left: 14px; top: 45px"
+          >
+            <img
+              src="jeje.jpeg"
+              alt="Foto Adzim"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+
+        <p class="text-lg font-medium text-slate-700 font-child">
+          Rabu, 24 Juni 2026
+        </p>
+      </div>
+
+      <div
+        class="z-10 w-full bg-white/80 backdrop-blur-sm p-4 rounded-2xl border border-sky-100 shadow-sm my-4"
+      >
+        <p class="text-xs text-slate-500 mb-1">
+          Kepada Yth. Bapak/Ibu/Saudara/i:
+        </p>
+        <h3 id="nama-tamu" class="text-lg font-bold text-sky-950 font-child">
+          Nama Tamu
+        </h3>
+      </div>
+
+      <div class="z-10 w-full">
+        <button
+          onclick="scrollToContent()"
+          class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-6 rounded-full shadow-md transition-all duration-300 transform active:scale-95 flex items-center justify-center gap-2"
+        >
+          ✉️ Buka Undangan
+        </button>
+      </div>
+
+      <img
+        src="3.png"
+        alt="Dekorasi Anak Sholeh"
+        class="absolute top-0 -left-0 w-28 h-auto object-contain z-20 pointer-events-none select-none"
+      />
+
+      <img
+        src="4.png"
+        alt="Dekorasi Anak Sholeh"
+        class="absolute top-0 -right-0 w-28 h-auto object-contain z-20 pointer-events-none select-none"
+      />
+
+      <img
+        src="1.png"
+        alt="Dekorasi Anak Sholeh"
+        class="absolute bottom-1 -left-0 w-32 h-auto z-20 pointer-events-none select-none animate-float"
+      />
+
+      <img
+        src="2.png"
+        alt="Dekorasi Anak Sholeh"
+        class="absolute bottom-1 -right-0 w-32 h-auto z-20 pointer-events-none select-none animate-float"
+      />
+    </section>
+
+    <div id="main-content" class="wave-bg">
+      <div class="relative overflow-visible">
+        <section class="py-12 px-6 text-center reveal">
+          <div
+            class="bg-white/90 rounded-2xl p-6 shadow-sm border border-sky-100"
+          >
+            <span class="text-2xl font-semibold block text-sky-700 my-2"
+              >السَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</span
+            >
+
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Dengan memohon rahmat dan ridho Allah SWT, kami sekeluarga
+              bermaksud mengundang Bapak/Ibu dalam acara khitanan putra kami:
+            </p>
+
+            <h2 class="text-2xl font-child text-sky-800 font-bold mt-4 mb-1">
+              M. Arkanul Adzim
+            </h2>
+
+            <div
+              class="text-sm text-slate-700 border-t border-dashed border-sky-200 pt-4 mt-4"
+            >
+              <p class="font-semibold mb-2">Putra kedua dari:</p>
+
+              <div class="flex justify-center my-4">
+                <div
+                  class="w-48 h-48 mx-auto rounded-full border-4 border-white shadow-lg overflow-hidden bg-sky-200 flex items-center justify-center"
+                >
+                  <img
+                    src="foto1.jpeg"
+                    alt="Foto Orang Tua"
+                    class="w-full h-full object-cover"
+                    style="object-position: center 70%"
+                  />
+                </div>
+              </div>
+
+              <p class="text-base text-slate-800 font-medium font-child">
+                Abi M. Aap Saeful Akbar (ust Afay) & <br />Ibu Neng Erni
+                Fatimatuz Zahra
+              </p>
+            </div>
+
+            <div class="mt-8 px-2">
+              <a
+                href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Khitanan+M.+Arkanul+Adzim&dates=20260624T020000Z/20260624T050000Z&details=Mohon+doa+dan+kehadirannya+di+acara+Khitanan+M.+Arkanul+Adzim&location=Kp.+Curug+Bitung+Tonggoh+Kab.+Bogor"
+                target="_blank"
+                class="inline-flex items-center justify-center gap-2 w-full bg-white border-2 border-sky-600 text-sky-700 font-bold py-3 px-4 rounded-xl text-sm shadow-sm hover:bg-sky-50 transition-all active:scale-95"
+              >
+                <span>📅</span> Simpan Jadwal (Save the Date)
+              </a>
+              <p class="text-[10px] text-slate-400 mt-2 italic">
+                *Klik untuk simpan jadwal ke Google Calendar
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="relative overflow-visible">
+        <img
+          src="5.png"
+          alt="Dekorasi Ayat Suci"
+          class="absolute -top-12 -right-15 w-24 h-auto object-contain z-20 pointer-events-none select-none animate-float-delayed"
+        />
+
+        <section class="py-4 px-6 text-center reveal">
+          <div
+            class="mb-6 p-4 bg-sky-50/50 rounded-xl border border-dashed border-sky-200"
+          >
+            <p class="text-base font-semibold text-sky-800 leading-loose mb-1">
+              إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ
+            </p>
+            <p class="text-[11px] font-medium text-sky-700 mb-2">
+              (QS. Al-Baqarah : 222)
+            </p>
+            <p class="text-xs text-slate-600 italic leading-relaxed">
+              "Sesungguhnya Allah SWT menyukai orang-orang yang taubat dan
+              menyukai orang – orang yang mensucikan diri"
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <div class="relative overflow-visible">
+        <img
+          src="6.png"
+          alt="Dekorasi Acara"
+          class="absolute -top-6 -right-0 w-24 h-auto object-contain z-20 pointer-events-none select-none animate-float-delayed"
+        />
+
+        <section class="py-6 px-6 text-center reveal">
+          <div
+            class="bg-sky-600 text-white rounded-2xl p-6 shadow-md relative overflow-hidden"
+          >
+            <h3 class="text-3xl font-child font-bold mb-4">Walimatul Khitan</h3>
+
+            <div class="mb-4">
+              <p class="text-xs uppercase tracking-wider opacity-80">
+                Hari & Tanggal
+              </p>
+              <p class="text-lg font-bold font-child">Rabu, 24 Juni 2026</p>
+            </div>
+
+            <div class="mb-4">
+              <p class="text-xs uppercase tracking-wider opacity-80">Waktu</p>
+              <p class="text-lg font-bold font-child">09.00 WIB - Selesai</p>
+            </div>
+
+            <div class="mb-6">
+              <p class="text-xs uppercase tracking-wider opacity-80">
+                Tempat / Lokasi
+              </p>
+              <p class="text-xs opacity-100 mt-0.5 leading-relaxed">
+                Kp. Curug Bitung Tonggoh RT 02/02 <br />Kec. Nanggung Kab. Bogor
+              </p>
+            </div>
+
+            <a
+              href="https://maps.google.com/?q=-6.6111,106.5312"
+              target="_blank"
+              class="inline-flex items-center gap-2 bg-white text-sky-700 font-semibold py-2.5 px-5 rounded-full text-xs shadow-sm hover:bg-sky-50 transition-all"
+            >
+              📍 Buka Google Maps
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <div class="relative overflow-visible">
+        <img
+          src="7.png"
+          alt="Dekorasi Digital Gift"
+          class="absolute -top-0 -left-0 w-24 h-auto object-contain z-20 pointer-events-none select-none animate-float"
+        />
+        <section class="py-12 px-6 text-center reveal">
+          <div
+            class="bg-white/90 rounded-2xl p-6 shadow-sm border border-sky-100"
+          >
+            <h3 class="text-lg font-child font-bold text-sky-800 mt-2 mb-1">
+              Digital Gift
+            </h3>
+            <p class="text-xs text-slate-500 mb-6">
+              Tanpa mengurangi rasa hormat, bagi tamu yang ingin mengirimkan
+              hadiah, dapat mengirimkannya melalui:
+            </p>
+
+            <div
+              class="bg-sky-50 rounded-xl p-4 mb-4 text-left border border-sky-100 relative"
+            >
+              <p class="text-xs font-bold text-sky-700">DANA</p>
+              <p
+                id="no-rek-dana"
+                class="text-base font-mono font-bold text-slate-800 my-1"
+              >
+                081563233337
+              </p>
+              <p class="text-xs text-slate-600">a.n M. Aap Saeful Akbar</p>
+              <button
+                onclick="copyToClipboard('no-rek-dana')"
+                class="absolute right-4 top-1/2 -translate-y-1/2 bg-sky-600 text-white text-[10px] font-bold px-3 py-1.5 rounded-md shadow-sm active:scale-95"
+              >
+                Salin
+              </button>
+            </div>
+
+            <div
+              class="bg-sky-50 rounded-xl p-4 mb-4 text-left border border-sky-100 relative"
+            >
+              <p class="text-xs font-bold text-sky-700">SEABANK</p>
+              <p
+                id="no-rek-seabank"
+                class="text-base font-mono font-bold text-slate-800 my-1"
+              >
+                901542588602
+              </p>
+              <p class="text-xs text-slate-600">a.n Erni Fatimatu Zahra</p>
+              <button
+                onclick="copyToClipboard('no-rek-seabank')"
+                class="absolute right-4 top-1/2 -translate-y-1/2 bg-sky-600 text-white text-[10px] font-bold px-3 py-1.5 rounded-md shadow-sm active:scale-95"
+              >
+                Salin
+              </button>
+            </div>
+
+            <div
+              class="text-left bg-slate-50 rounded-xl p-4 text-xs text-slate-600 border border-slate-100"
+            >
+              <p class="font-bold text-slate-700 mb-1">
+                🏠 Alamat Pengiriman Kado:
+              </p>
+              <p class="leading-relaxed">
+                Rumah Abi Aap, Kp. Cururgbitung RT 02/02 Desa Curugbitung Kec.
+                Nanggung Kab. Bogor
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="relative overflow-visible">
+        <section class="py-8 px-6 text-center reveal">
+          <div
+            class="inline-block bg-sky-500 text-white font-child font-bold text-lg py-2.5 px-8 rounded-xl shadow-sm mb-6 tracking-wide"
+          >
+            Gallery Momen Kami
+          </div>
+
+          <div class="space-y-4 max-w-sm mx-auto">
+            <div
+              class="rounded-2xl overflow-hidden shadow-sm border border-sky-100 bg-sky-50 aspect-[4/3]"
+            >
+              <img
+                src="foto1.jpeg"
+                alt="Momen Keluarga 1"
+                class="w-full h-full object-cover cursor-zoom-in"
+                onclick="openLightbox(this)"
+              />
+            </div>
+
+            <div
+              class="rounded-2xl overflow-hidden shadow-sm border border-sky-100 bg-sky-50 aspect-[4/3]"
+            >
+              <img
+                src="foto2.jpeg"
+                alt="Momen Keluarga 2"
+                class="w-full h-full object-cover cursor-zoom-in"
+                style="object-position: center 75%"
+                onclick="openLightbox(this)"
+              />
+            </div>
+
+            <div
+              class="rounded-2xl overflow-hidden shadow-sm border border-sky-100 bg-sky-50 aspect-[4/3]"
+            >
+              <img
+                src="foto3.jpeg"
+                alt="Momen Keluarga 3"
+                class="w-full h-full object-cover cursor-zoom-in"
+                style="object-position: center 75%"
+                onclick="openLightbox(this)"
+              />
+            </div>
+
+            <div
+              class="rounded-2xl overflow-hidden shadow-sm border border-sky-100 bg-sky-50 aspect-[4/3]"
+            >
+              <img
+                src="foto4.jpeg"
+                alt="Momen Keluarga 4"
+                class="w-full h-full object-cover cursor-zoom-in"
+                onclick="openLightbox(this)"
+              />
+            </div>
+
+            <div
+              class="rounded-2xl overflow-hidden shadow-sm border border-sky-100 bg-sky-50 aspect-[4/3]"
+            >
+              <img
+                src="foto5.jpeg"
+                alt="Momen Keluarga 5"
+                class="w-full h-full object-cover cursor-zoom-in"
+                onclick="openLightbox(this)"
+              />
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="py-6 px-6 relative reveal">
+        <div
+          class="bg-white/90 rounded-2xl p-6 shadow-sm border border-sky-100 relative z-10"
+        >
+          <div class="text-center mb-4">
+            <span class="text-2xl">✍️</span>
+            <h3 class="text-lg font-child font-bold text-sky-800 mt-1">
+              Ucapan & Doa
+            </h3>
+          </div>
+
+          <form onsubmit="tambahUcapan(event)" class="space-y-3">
+            <input
+              type="text"
+              id="input-nama"
+              placeholder="Nama Anda"
+              required
+              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-sky-500"
+            />
+            <textarea
+              id="input-ucapan"
+              placeholder="Tulis ucapan & doa terbaik..."
+              rows="3"
+              required
+              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-sky-500"
+            ></textarea>
+            <button
+              type="submit"
+              class="w-full bg-sky-600 text-white text-sm font-medium py-2 rounded-lg hover:bg-sky-700 transition-all"
+            >
+              Kirim Ucapan
+            </button>
+          </form>
+
+          <div
+            id="container-ucapan"
+            class="mt-6 space-y-3 h-60 overflow-y-auto pt-4 border-t border-slate-100 flex flex-col pr-1 text-left"
+          ></div>
+        </div>
+      </section>
+
+      <div class="relative overflow-visible">
+        <section class="py-12 px-6 text-center space-y-8 relative pb-24 reveal">
+          <div
+            class="bg-white/90 rounded-2xl p-6 shadow-sm border border-sky-100 max-w-sm mx-auto"
+          >
+            <p class="text-xs text-slate-700 leading-relaxed font-medium">
+              Atas kehadiran dan do'a restu Bapak/Ibu/Saudara/i, kami ucapkan
+              terima kasih.
+            </p>
+          </div>
+
+          <div class="flex justify-center my-6">
+            <div
+              class="w-56 h-56 mx-auto rounded-full border-4 border-sky-500 shadow-xl overflow-hidden bg-sky-100 flex items-center justify-center p-0.5"
+            >
+              <img
+                src="foto1.jpeg"
+                alt="Foto Keluarga Besar"
+                class="w-full h-full rounded-full object-cover"
+                style="object-position: center 35%"
+              />
+            </div>
+          </div>
+
+          <div
+            class="bg-white/90 rounded-2xl p-6 shadow-sm border border-sky-100 max-w-sm mx-auto space-y-6"
+          >
+            <span class="text-2xl font-semibold block text-sky-700 my-1"
+              >وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</span
+            >
+
+            <div>
+              <p
+                class="text-xs font-bold text-sky-700 uppercase tracking-wider mb-2"
+              >
+                Kami Yang Mengundang,
+              </p>
+              <p class="text-sm text-slate-800 font-semibold leading-relaxed">
+                Abi M. Aap Saeful Akbar <br />
+                & <br />
+                Ibu Neng Erni Fatimatuz Zahra
+              </p>
+            </div>
+
+            <div class="border-t border-dashed border-sky-100 pt-4">
+              <p class="text-xs text-slate-400 italic mb-1">Salam Hangat,</p>
+              <p
+                class="text-xl font-child text-sky-600 font-bold tracking-wide"
+              >
+                M. Arkanul Adzim
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div
+      id="lightbox"
+      onclick="closeLightbox()"
+      class="fixed inset-0 bg-black/95 z-50 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4 cursor-zoom-out"
+    >
+      <button class="absolute top-6 right-6 text-white text-4xl font-bold">
+        ×
+      </button>
+      <img
+        id="lightbox-img"
+        src=""
+        alt="Foto Pop-Up Besar"
+        class="max-w-full max-h-[85vh] rounded-xl object-contain shadow-2xl transform scale-95 transition-transform duration-300"
+      />
+    </div>
+
+    <button
+      id="music-control"
+      onclick="toggleMusic()"
+      title="Sekarang Memutar: Maher Zain - Salla Alayka Rahman"
+      class="fixed bottom-6 right-6 w-12 h-12 bg-white/90 text-sky-600 rounded-full shadow-lg border border-sky-100 flex items-center justify-center text-xl z-50 transition-all duration-300 hover:scale-110 active:scale-95 hidden"
+    >
+      🎵
+    </button>
+
+    <script>
+      function getQueryParams() {
+        const params = new URLSearchParams(window.location.search);
+        return params.get("kepada") || "Keluarga & Sahabat";
+      }
+
+      function scrollToContent() {
+        document.body.classList.remove("overflow-hidden");
+        document.body.classList.add("overflow-y-auto");
+
+        const musik = document.getElementById("bg-music");
+        musik.currentTime = 22;
+        musik
+          .play()
+          .catch((err) => console.log("Autoplay dicegah browser: ", err));
+
+        document.getElementById("music-control").classList.remove("hidden");
+        document.getElementById("music-control").classList.add("animate-float");
+
+        document
+          .getElementById("main-content")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+
+      function copyToClipboard(idElemen) {
+        const noRek = document.getElementById(idElemen).innerText;
+        navigator.clipboard
+          .writeText(noRek.trim())
+          .then(() => {
+            alert("Nomor rekening berhasil disalin!");
+          })
+          .catch((err) => {
+            alert("Gagal menyalin text: ", err);
+          });
+      }
+
+      const API_URL = "https://sheetdb.io/api/v1/uoezci88dkz26";
+
+      async function tambahUcapan(event) {
+        event.preventDefault();
+        const nama = document.getElementById("input-nama").value;
+        const ucapan = document.getElementById("input-ucapan").value;
+
+        const btnKirim = event.target.querySelector('button[type="submit"]');
+        btnKirim.innerText = "Mengirim...";
+        btnKirim.disabled = true;
+
+        try {
+          const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+              Accept: "application/json",
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              data: [{ nama: nama, ucapan: ucapan }],
+            }),
+          });
+
+          if (response.ok) {
+            const container = document.getElementById("container-ucapan");
+
+            if (container.querySelector(".text-center")) {
+              container.innerHTML = "";
+            }
+
+            const divBaru = document.createElement("div");
+            divBaru.className =
+              "bg-slate-50 p-3 rounded-lg text-xs border border-sky-100 transform transition-all duration-300 scale-95 flex-shrink-0";
+            divBaru.innerHTML = `<p class="font-bold text-sky-800">${nama}</p><p class="text-slate-600 mt-1 leading-relaxed">${ucapan}</p>`;
+
+            container.insertBefore(divBaru, container.firstChild);
+
+            document.getElementById("input-nama").value = "";
+            document.getElementById("input-ucapan").value = "";
+
+            setTimeout(() => {
+              divBaru.classList.remove("scale-95");
+            }, 50);
+            alert("Terima kasih atas doa dan ucapannya!");
+          }
+        } catch (error) {
+          console.error("Gagal mengirim ucapan:", error);
+          alert("Waduh, koneksi internet sedang sibuk. Coba kirim ulang ya!");
+        } finally {
+          btnKirim.innerText = "Kirim Ucapan";
+          btnKirim.disabled = false;
+        }
+      }
+
+      // 🟢 KOLABORASI: 4 UCAPAN BAWAAN + OTOMATIS SCROLL + DATA SHEETDB
+      async function muatUcapanDariSheets() {
+        const container = document.getElementById("container-ucapan");
+        container.innerHTML = ""; // Bersihkan kontainer
+
+        // 1. Data Bawaan (4 Ucapan biar langsung ramai dan bisa di-scroll)
+        const ucapanBawaan = [
+          {
+            nama: "Om Ntah",
+            ucapan:
+              "Selamat jeje. Semoga menjadi anak yang sholeh, berbakti kepada kedua orang tua, cerdas, dan membawa keberkahan bagi keluarga besar Abi Aap. Aamiin.",
+          },
+          {
+            nama: "Keluarga Alm. Bapak Syamsu",
+            ucapan:
+              "Barakallah buat dede Jeje ganteng! Selamat menempuh lembaran baru, semoga proses pemulihannya cepat, makin sholeh, makin pinter, dan berkah dunia akhirat ya de.",
+          },
+          {
+            nama: "Keluarga Besar Barengkok",
+            ucapan:
+              "Selamat walimatul khitan untuk Aa Arkanul Adzim. Semoga Allah SWT menyempurnakan kesuciannya dan menjadikannya generasi penerus dakwah yang tangguh. Selamat ya Abi Aap dan Ibu Neng Erni.",
+          },
+          {
+            nama: "Azmi",
+            ucapan:
+              "Selamat khitanan aa Jeje! Semoga lekas sembuh, tambah jagoan, makin rajin ibadahnya, dan jadi kebanggaan keluarga besar. Aamiin ya rabbal alamiin.",
+          },
+        ];
+
+        // Tampilkan 4 data bawaan dulu secara instan
+        ucapanBawaan.forEach((item) => {
+          const divBaru = document.createElement("div");
+          divBaru.className =
+            "bg-slate-50 p-3 rounded-lg text-xs border border-sky-100 flex-shrink-0 text-left opacity-80 shadow-2xs";
+          divBaru.innerHTML = `<p class="font-bold text-sky-800">${item.nama} <span class="text-[10px] font-normal text-slate-400">(Kerabat)</span></p><p class="text-slate-600 mt-1 leading-relaxed">${item.ucapan}</p>`;
+          container.appendChild(divBaru);
+        });
+
+        // 2. Ambil Data Tambahan dari Google Sheets (Jika API sudah kamu pasang nanti)
+        try {
+          const response = await fetch(API_URL);
+          if (response.ok) {
+            const data = await response.json();
+
+            // Jika ada data asli dari tamu di Sheets, masukkan di paling atas
+            if (data && data.length > 0) {
+              data.reverse().forEach((item) => {
+                if (item.nama || item.ucapan) {
+                  const divTamu = document.createElement("div");
+                  divTamu.className =
+                    "bg-sky-50/70 p-3 rounded-lg text-xs border border-sky-200 flex-shrink-0 text-left font-medium shadow-2xs";
+                  divTamu.innerHTML = `<p class="font-bold text-sky-900">✨ ${item.nama || "Anonim"}</p><p class="text-slate-700 mt-1 leading-relaxed">${item.ucapan || ""}</p>`;
+
+                  // Menaruh ucapan tamu asli di atas data bawaan
+                  container.insertBefore(divTamu, container.firstChild);
+                }
+              });
+            }
+          }
+        } catch (error) {
+          console.log(
+            "SheetDB belum aktif atau limit, menampilkan 4 data bawaan saja.",
+          );
+        }
+      }
+
+      function openLightbox(element) {
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightbox-img");
+
+        lightboxImg.src = element.src;
+        lightbox.classList.remove("hidden");
+        setTimeout(() => {
+          lightbox.classList.remove("opacity-0");
+          lightboxImg.classList.remove("scale-95");
+        }, 10);
+      }
+
+      function closeLightbox() {
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightbox-img");
+
+        lightbox.classList.add("opacity-0");
+        lightboxImg.classList.add("scale-95");
+
+        setTimeout(() => {
+          lightbox.classList.add("hidden");
+          lightboxImg.src = "";
+        }, 300);
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("active");
+            }
+          });
+        },
+        {
+          threshold: 0.1,
+        },
+      );
+
+      document.querySelectorAll(".reveal").forEach((element) => {
+        observer.observe(element);
+      });
+
+      function toggleMusic() {
+        const musik = document.getElementById("bg-music");
+        const tombol = document.getElementById("music-control");
+
+        if (musik.paused) {
+          musik.play();
+          tombol.innerText = "🎵";
+          tombol.classList.add("animate-float");
+        } else {
+          musik.pause();
+          tombol.innerText = "🔇";
+          tombol.classList.remove("animate-float");
+        }
+      }
+
+      window.onload = function () {
+        document.getElementById("nama-tamu").innerText = getQueryParams();
+        muatUcapanDariSheets();
+      };
+    </script>
+  </body>
+</html>
